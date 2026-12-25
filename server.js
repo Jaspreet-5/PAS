@@ -14,3 +14,5 @@ const main = async () => {
         console.log("App listening on port 3000")
     })
 }
+
+main();

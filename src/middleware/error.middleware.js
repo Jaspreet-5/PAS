@@ -1,3 +1,4 @@
+import z, { ZodError } from "zod";
 import { AppError } from "../error/AppError.js"
 
 export function errorHandler(err, req, res, next) {
@@ -9,6 +10,17 @@ export function errorHandler(err, req, res, next) {
         return res.status(err.statusCode).json({
             success: false,
             message: err.message
+        });
+    }
+
+    if (err instanceof ZodError){
+        const {fieldErrors, formErrors} = z.flattenError(err)
+
+        return res.status(400).json({
+            success: false,
+            message: "Validation Failed",
+            errors: fieldErrors,
+            formErrors
         });
     }
 
